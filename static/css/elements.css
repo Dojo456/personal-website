@@ -3,8 +3,10 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 80%; /* Adjust this value as needed */
-    max-width: 500px; /* Adjust this value as needed */
+    width: 80%;
+    /* Adjust this value as needed */
+    max-width: 500px;
+    /* Adjust this value as needed */
     background-color: #f0f0f0;
     z-index: 100;
 }
@@ -16,20 +18,22 @@
     color: revert;
 }
 
-.readable :not(pre) > code, code.readable {
+.readable :not(pre) > code,
+code.readable {
     display: inline-block;
     padding: 1px 2px;
     background-color: white;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
     box-sizing: content-box;
 }
 
-.readable a, a.readable {
-   font-family: monospace;
-   font-size: large;
+.readable a,
+a.readable {
+    font-family: monospace;
+    font-size: large;
 }
 
 .rainbow {
@@ -57,29 +61,29 @@
     }
 }
 
-
-
-.beveled,button {
-    background: #C0C0C0;
-    border-top: 2px solid #DFDFDF;
-    border-left: 2px solid #DFDFDF;
+.beveled,
+button {
+    background: #c0c0c0;
+    border-top: 2px solid #dfdfdf;
+    border-left: 2px solid #dfdfdf;
     border-bottom: 2px solid #808080;
     border-right: 2px solid #808080;
 }
 
 .inverse-beveled {
-    background: #C0C0C0;
+    background: #c0c0c0;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
 }
 
-button:active, a:active {
+button:active,
+a:active {
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
     transform: translate(1px, 1px);
 }
 
@@ -87,8 +91,8 @@ button:active, a:active {
     background: white;
     border-top: 2px solid #000000;
     border-left: 2px solid #000000;
-    border-bottom: 2px solid #C0C0C0;
-    border-right: 2px solid #C0C0C0;
+    border-bottom: 2px solid #c0c0c0;
+    border-right: 2px solid #c0c0c0;
 }
 
 .projects-grid {
@@ -98,9 +102,9 @@ button:active, a:active {
 }
 
 .project-card {
-    background: #C0C0C0;
-    border-top: 2px solid #DFDFDF;
-    border-left: 2px solid #DFDFDF;
+    background: #c0c0c0;
+    border-top: 2px solid #dfdfdf;
+    border-left: 2px solid #dfdfdf;
     border-bottom: 2px solid #808080;
     border-right: 2px solid #808080;
     margin-bottom: 12px;
@@ -111,11 +115,12 @@ button:active, a:active {
     transition: none;
 }
 
-.title-bar {
+@utility title-bar {
     color: white;
     margin: 0 0 8px 0;
     padding: 2px 8px;
     background: linear-gradient(to right, #000080, #008080);
+    @apply flex justify-between items-center cursor-move;
 }
 
 .project-meta {
@@ -131,7 +136,6 @@ button:active, a:active {
     }
 }
 
-
 .ck-editor__editable {
     max-height: 400px;
 }
@@ -146,28 +150,28 @@ pre {
     background: white;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
     padding: 8px;
     border-radius: 0;
 }
 
 /* Project meta information */
 .indented {
-    background: #C0C0C0;
+    background: #c0c0c0;
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
 }
 
 /* Search results links */
 #search-results li {
     padding: 4px 8px;
     cursor: pointer;
-    background: #C0C0C0;
-    border-top: 2px solid #DFDFDF;
-    border-left: 2px solid #DFDFDF;
+    background: #c0c0c0;
+    border-top: 2px solid #dfdfdf;
+    border-left: 2px solid #dfdfdf;
     border-bottom: 2px solid #808080;
     border-right: 2px solid #808080;
     margin: 4px 0;
@@ -176,11 +180,10 @@ pre {
 #search-results li:active {
     border-top: 2px solid #808080;
     border-left: 2px solid #808080;
-    border-bottom: 2px solid #DFDFDF;
-    border-right: 2px solid #DFDFDF;
+    border-bottom: 2px solid #dfdfdf;
+    border-right: 2px solid #dfdfdf;
     padding: 5px 7px 3px 9px;
 }
-
 
 .sticky-note {
     background-color: #ffe79f;
@@ -210,11 +213,13 @@ Retrieved 2026-07-01, License - CC BY-SA 4.0
 
 .link {
     text-decoration: underline;
-    color: #0000FF;
+    color: #0000ff;
+
     &:hover {
-        color: #0000FF;
+        color: #0000ff;
     }
+
     &:visited {
         color: #800080;
     }
- }
+}
