@@ -1,14 +1,15 @@
 import base64
 import html
-import traceback
-from http import HTTPStatus
 import math
 import os
 import time
+import traceback
 import typing
 from datetime import datetime
+from http import HTTPStatus
 
 import requests
+import sentry_sdk
 from dotenv import load_dotenv
 from firebase_admin import auth, firestore
 from flask import (
@@ -24,11 +25,10 @@ from flask import (
 from flask_login import LoginManager, UserMixin, current_user, login_user, logout_user
 from jinja2 import FileSystemLoader, select_autoescape
 
-from routers import playlist_blueprint
 import spotify_router
-from utils import BlogInfo, requires_auth
 from firebase import db
-import sentry_sdk
+from routers import playlist_blueprint
+from utils import BlogInfo, requires_auth
 
 # Environment Setup
 load_dotenv()
@@ -54,16 +54,19 @@ sentry_sdk.init(
     profile_session_sample_rate=1.0,
     # Set profile_lifecycle to "trace" to automatically
     # run the profiler on when there is an active transaction
-    profile_lifecycle="trace"
+    profile_lifecycle="trace",
 )
 
 
 app.register_blueprint(spotify_router.spotify_router)
 
-app.register_error_handler(
-    HTTPStatus.INTERNAL_SERVER_ERROR,
-    lambda e: traceback.print_exception(e, e.__traceback__),
-)
+
+def error_handler(e):
+    traceback.print_exception(e, e.__traceback__)
+    return {"message": "Internal Server Error"}, 500
+
+
+app.register_error_handler(HTTPStatus.INTERNAL_SERVER_ERROR, error_handler)
 
 # Configure Jinja2 to recognize .jinja files
 
@@ -141,8 +144,7 @@ def blog(topic: str | None = None):
     )
 
     # Convert Firestore documents to dictionaries
-    posts = [post_ref.to_dict() | {"id": post_ref.id} for post_ref in posts_ref]
-
+    posts = [post_ref.to_dict() or {"id": post_ref.id} for post_ref in posts_ref]
 
     # Calculate total pages
     total_pages = math.ceil(total_posts / per_page)
@@ -158,6 +160,7 @@ def blog(topic: str | None = None):
         alt_description=blog_info["alt_description"] if blog_info else None,
     )
 
+
 @app.route("/post/delete", methods=["POST"])
 def delete_post():
     entry = request.form
@@ -167,12 +170,13 @@ def delete_post():
         return "Bad request!", 400
 
     ref = db.collection("posts").document(post_id)
-    
-    data = ref.get().to_dict() | {"deleted": firestore.firestore.SERVER_TIMESTAMP}
+
+    data = ref.get().to_dict() or {"deleted": firestore.firestore.SERVER_TIMESTAMP}
     db.collection("archive").add(data, ref.id)
     ref.delete()
 
     return redirect(request.referrer)
+
 
 @app.route("/update_editor", methods=["POST"])
 @requires_auth
@@ -214,6 +218,7 @@ def new_post():
     return render_template(
         "new_post.jinja", topics=list(topics), initial_content=initial_content
     )
+
 
 @app.route("/search")
 def search():
@@ -431,9 +436,7 @@ def project_details(project):
 @playlist_blueprint.before_request
 @requires_auth
 def before_request():
-    if (
-        "playlist" not in session.get("scopes", [])
-    ):
+    if "playlist" not in session.get("scopes", []):
         return redirect(url_for("access", on_success=url_for("playlist.playlist")))
 
 

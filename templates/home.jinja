@@ -3,17 +3,26 @@
 {% block title %}Home{% endblock %}
 
 {% block content_title %}
-Welcome to My Personal Website
+Welcome
 {% endblock %}
 
 {% block content_description %}
 <div>
-    <p class="mb-2">Hi! My name is
-        <code class="rainbow font-bold readable">Daniel Liao</code>. Thank's for coming in today. Here, have a cup of tea:
-        <div class="w-full flex flex-row items-center justify-center gap-2 p-2 inverse-beveled mb-8">
-        All beveled buttons are clickable. So click me -->
-            <button class="beveled p-4" onclick="openTea()"><img src="{{ url_for('static', filename='assets/images/cute-pixel-art-green-tea-matcha-leaf-icon-illustration-png.webp') }}" alt="tea" width="24" height="24"></button>
-        </div>
+    <p class="mb-2 text-3xl">Hi! My name is
+        <span class="p-1 bg-white inset-beveled">
+            <code class="rainbow font-bold">Dojo456</code>.
+        </span>
+    </p>
+
+    <p class="mb-2">
+        Thank's for coming in today. Here, have a cup of
+        tea:
+        <br>
+        <button class="p-2 inline" onclick="openTea()"><img
+                src="{{ url_for('static', filename='assets/images/cute-pixel-art-green-tea-matcha-leaf-icon-illustration-png.webp') }}"
+                alt="tea" width="24" height="24"></button>
+        <span class="inline text-sm">
+            <-- All beveled buttons are clickable. So click me </span>
     </p>
 
     <p>
@@ -21,52 +30,41 @@ Welcome to My Personal Website
     </p>
 
     <p>
-        You can learn more about this by reading my <a class="link" href="{{ url_for('blog') }}">blogs</a>, viewing my <a class="link" href="{{ url_for('projects') }}">projects</a>, or reading below {{"(◑‿◐)"}}
+        You can learn more about this by reading my <a class="link" href="{{ url_for('blog') }}">blogs</a>,
+        viewing my
+        <a class="link" href="{{ url_for('projects') }}">projects</a>, or reading below {{"(◑‿◐)"}}
     </p>
 
     <div class="flex justify-center w-full mt-8">
-        <button class="beveled p-1" onclick="setAboutMeVisibility(true)">Learn more about me</button>
+        <button class="p-1" onclick="showAboutMe()">Learn about this website</button>
     </div>
 
-    <div class="window beveled fixed hidden w-[700px] h-[500px]" style="top: 50%; left: 50%; transform: translate(-50%, -50%);" id="aboutMe">
-        <h3 class="title-bar flex justify-between items-center cursor-move" id="aboutMeTitle">A little about me <button class="beveled text-black w-6 h-6 flex items-center justify-center font-extrabold" onclick="setAboutMeVisibility(false)">X</button></h3>
-        <div class="p-2 pt-0">
-            <div class="mb-4">
-                <h4 class="text-xl">Education</h4>
-                <div class="ps-8 text-xl">
-                    <p> <span class="font-bold">B.S. in Business Administration</span> from 
-                        <span class="p-1 beveled">
-                            <a href="https://www.babson.edu" target="_blank" rel="noopener noreferrer">
-                                <img class="inline" src="{{ url_for('static', filename='assets/babson-college.png') }}" alt="babson" width="16" height="16"> Babson College ↗
-                            </a>
-                        </span>
-                    </p>
+    {# About this website modal #}
+    <div hidden class="window fixed w-175" style="top: 10%; left: 20%;" id="aboutMe">
+        <h3 class="title-bar has-close-button has-minimize-button" id="aboutMeTitle">About this website</h3>
+        <div class="p-2 pt-0 min-h-125">
+            <p class="mb-4">
+                This website is built using Flask and Jinja and styled like Windows 98. I used these two sites a lot for
+                design and CSS styling inspiration:
+                <a href="https://guidebookgallery.org/screenshots/win98/"
+                    target="_blank">https://guidebookgallery.org/screenshots/win98/</a>,
+                <a href="https://jdan.github.io/98.css/" target="_blank">https://jdan.github.io/98.css/</a>.
+                <br>
 
-                    <p> <span class="font-bold">Certificate in Computer Science</span> from
-                        <span class="p-1 beveled">
-                            <a href="https://www.olin.edu" target="_blank" rel="noopener noreferrer">
-                                <img class="inline" src="{{ url_for('static', filename='assets/olin-college.png') }}" alt="olin" width="16" height="16"> Olin College of Engineering ↗
-                            </a>
-                        </span>
-                    </p>
-                </div>
-            </div>
+                I'll write some more stuff soon :)
+            </p>
         </div>
     </div>
 
-  
+
 </div>
 
 {% endblock %}
 
 {% block scripts %}
 <script>
-    function setAboutMeVisibility(visibility) {
-        if (visibility) {
-            document.getElementById("aboutMe").classList.remove("hidden");
-        } else {
-            document.getElementById("aboutMe").classList.add("hidden");
-        }
+    function showAboutMe() {
+        document.getElementById("aboutMe").hidden = false;
     }
 </script>
 {% endblock %}
